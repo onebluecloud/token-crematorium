@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1080px; height: 1440px; background: #f3ead2; }
+  .cert {
+    width: 1080px; height: 1440px; padding: 40px;
+    background: #f3ead2; color: #241c10;
+    font-family: "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", serif;
+  }
+  .frame {
+    height: 100%; border: 3px double #8a6d3f; padding: 44px 56px 36px;
+    display: flex; flex-direction: column; position: relative;
+  }
+  .topbar { display: flex; justify-content: space-between; font-family: "Consolas","Courier New",monospace; font-size: 20px; letter-spacing: 1px; color: #8a6d3f; border-bottom: 1px solid #d8c596; padding-bottom: 10px; }
+  .emblem { text-align: center; margin-top: 10px; }
+  .overline { text-align: center; letter-spacing: 9px; font-size: 21px; color: #8a6d3f; margin-top: 4px; }
+  .title { text-align: center; font-size: 62px; font-weight: 700; letter-spacing: 2px; margin-top: 8px; line-height: 1.1; }
+  .subtitle { text-align: center; font-family: Georgia, "Times New Roman", serif; font-size: 23px; letter-spacing: 8px; color: #8a6d3f; margin-top: 8px; }
+  .memorial { text-align: center; font-style: italic; font-size: 23px; color: #5f4e2e; margin-top: 14px; }
+  .divider { display: flex; align-items: center; gap: 16px; margin: 22px 0 6px; }
+  .divider .line { flex: 1; height: 2px; background: #cdb784; }
+  .fields { margin-top: 6px; }
+  .row { display: flex; align-items: baseline; gap: 12px; margin: 16px 0; }
+  .lab { font-size: 24px; white-space: nowrap; }
+  .lab em { font-style: italic; font-size: 16px; color: #8a6d3f; margin-left: 4px; }
+  .dots { flex: 1; border-bottom: 3px dotted #c0a86f; transform: translateY(-7px); }
+  .val { font-size: 27px; white-space: nowrap; }
+  .val.big { font-size: 44px; font-weight: 700; letter-spacing: 1px; font-variant-numeric: tabular-nums; }
+  .val .unit { font-size: 24px; font-weight: 400; color: #5f4e2e; }
+  .val.cause { color: #b1352b; font-weight: 700; }
+  .ashes { border: 2px solid #c9b483; padding: 16px 26px 18px; margin-top: 14px; }
+  .ashes-h { font-size: 21px; letter-spacing: 4px; color: #8a6d3f; text-align: center; margin-bottom: 8px; }
+  .ashes-list { list-style: none; columns: 1; }
+  .ashes-list li { font-size: 24px; line-height: 1.75; display: flex; align-items: baseline; gap: 12px; }
+  .ashes-list li::before { content: "✦"; color: #b1352b; font-size: 18px; }
+  .lastwords { text-align: center; font-style: italic; font-size: 27px; line-height: 1.55; color: #3a2e18; margin: 22px 24px 0; position: relative; text-wrap: balance; }
+  .lastwords .q { color: #b1352b; font-size: 40px; font-family: Georgia, serif; vertical-align: -8px; }
+  .spacer { flex: 1; }
+  .bottom { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 14px; }
+  .sign { text-align: center; }
+  .sign .sigline { width: 230px; height: 2px; background: #6f5a32; margin-bottom: 8px; }
+  .sign .sigcap { font-size: 18px; color: #5f4e2e; }
+  .seal { margin-bottom: 4px; }
+  .footer { text-align: center; font-size: 17px; letter-spacing: 1px; color: #8a6d3f; margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="cert">
+  <div class="frame">
+    <div class="topbar"><span>{{furnace}}</span><span>No. {{serial}}</span></div>
+
+    <div class="emblem">
+      <svg width="58" height="58" viewBox="0 0 24 24"><path d="M12 2c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 1 1 2 2 2 0-3-2-4 1-8z" fill="#b1352b"/></svg>
+    </div>
+    <div class="overline">兹 证 明 · hereby certified</div>
+    <div class="title">Token 火化证明书</div>
+    <div class="subtitle">CERTIFICATE OF CREMATION</div>
+    <div class="memorial">{{memorial}}</div>
+
+    <div class="divider"><div class="line"></div>
+      <svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 1 1 2 2 2 0-3-2-4 1-8z" fill="#b1352b"/></svg>
+      <div class="line"></div></div>
+
+    <div class="fields">
+      <div class="row"><span class="lab">亡者<em>the deceased</em></span><span class="dots"></span><span class="val big">{{deceased_tokens}} <span class="unit">tokens</span></span></div>
+      <div class="row"><span class="lab">享年<em>lifespan</em></span><span class="dots"></span><span class="val">{{lifespan}}</span></div>
+      <div class="row"><span class="lab">死因<em>cause of death</em></span><span class="dots"></span><span class="val cause">{{cause}}</span></div>
+      <div class="row"><span class="lab">火化时间<em>cremated at</em></span><span class="dots"></span><span class="val">{{cremated_at}}</span></div>
+    </div>
+
+    <div class="ashes">
+      <div class="ashes-h">遗 灰 · recovered ashes</div>
+      <ul class="ashes-list">{{ashes}}</ul>
+    </div>
+
+    <div class="lastwords"><span class="q">“</span>{{last_words}}<span class="q">”</span></div>
+
+    <div class="spacer"></div>
+
+    <div class="bottom">
+      <div class="sign"><div class="sigline"></div><div class="sigcap">焚化炉司炉 · 签发</div></div>
+      <svg class="seal" width="190" height="190" viewBox="0 0 200 200">
+        <g transform="rotate(-8 100 100)">
+          <circle cx="100" cy="100" r="92" fill="none" stroke="#b1352b" stroke-width="4"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#b1352b" stroke-width="2"/>
+          <path id="ring" d="M100,30 a70,70 0 1,1 -0.1,0" fill="none"/>
+          <text fill="#a32d2d" font-size="14" letter-spacing="2" font-weight="700" font-family="'STSong','SimSun',Georgia,serif"><textPath href="#ring" startOffset="1%">{{seal_motto}}</textPath></text>
+          <svg x="76" y="40" width="48" height="48" viewBox="0 0 24 24"><path d="M12 2c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 1 1 2 2 2 0-3-2-4 1-8z" fill="#b1352b"/></svg>
+          <text x="100" y="124" text-anchor="middle" font-size="48" font-weight="700" fill="#b1352b" font-family="'STSong','SimSun',serif">已焚</text>
+          <text x="100" y="150" text-anchor="middle" font-size="14" letter-spacing="6" fill="#b1352b" font-family="Georgia,serif">BURNED</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="footer">本证明由 Token 焚化炉开具 · 火化不可逆 · 概不退还 · 焚化量为估算值</div>
+  </div>
+</div>
+</body>
+</html>
